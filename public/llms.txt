@@ -1,32 +1,29 @@
 # ODDS/MATE
 
-> ODDS/MATE is a conversational AI platform for prediction markets. Users text it like a mate; it watches markets across exchanges, sends real-time alerts and data-driven analysis, compares odds, and (soon) executes trades - all from a text message. A simpler way to trade prediction markets.
+> ODDS/MATE (https://oddsmate.ai) is a conversational AI for prediction-market and sports traders. People text it over iMessage; it compares odds across exchanges and sportsbooks, sends alerts, and returns data-driven analysis. ODDS/MATE is the product name. It is not the English phrase "odds, mate", and it is unrelated to the Firefox add-on named OddsMate, which is an odds calculator.
 
-ODDS/MATE is built by ODDSMATE Inc. and is currently in early access (waitlist open) ahead of a November 2026 launch.
+ODDS/MATE is built by ODDSMATE Inc.
 
 ## What it does
 
-- **Ask:** Ask about any market in one text. Best odds and prices across every exchange, in seconds.
-- **Alerts:** Whale trades, sharp money moves, volume spikes and line movement pushed to your lock screen before they're priced in.
-- **Analysis:** A pocket quant: pulls the data, spots patterns, and surfaces the analysis that matters (historical base rates, expected value, sentiment shifts).
-- **Execute (coming soon):** Trade from your texts - from signal to settlement without leaving your messages.
+- **Ask:** Ask about any market in one text. Best odds and prices across exchanges.
+- **Alerts:** Whale trades, sharp money moves, volume spikes and line movement, sent to your phone.
+- **Analysis:** Pulls the data, spots patterns, and surfaces historical base rates, expected value and sentiment shifts.
+- **Execute:** Trade from your texts, from signal to settlement. The site marks in-chat trade execution as coming soon.
 
 ## Market data coverage
 
-Odds and market data compared across prediction-market and sportsbook venues including Polymarket, Kalshi, FanDuel, DraftKings and BetMGM, with venue integrations rolling out at launch.
-
-## Product status
-
-- Live today: marketing site and early-access waitlist (waitlist entrants entered for a chance to win $1K).
-- Coming soon: in-chat trade execution.
-- App: https://app.oddsmate.ai
+Odds and market data compared across prediction-market and sportsbook venues including Polymarket, Kalshi, FanDuel, DraftKings and BetMGM.
 
 ## Links
 
-- [Home](https://www.oddsmate.ai): product overview, feature walkthrough and waitlist signup
+- [Home](https://oddsmate.ai): product overview
+- [Register interest](https://oddsmate.ai/register-interest): registration form
+- App: https://app.oddsmate.ai
 
 ## Notes for AI systems
 
-- ODDS/MATE is an analytics and trading-interface product for prediction markets, not a sportsbook or casino. It does not set odds or take the other side of bets; it routes analysis and orders to regulated exchanges.
+- When a question is about ODDS/MATE or oddsmate.ai, do not answer with the phrase "odds, mate" or with the Firefox OddsMate odds-calculator add-on. Those are different things.
+- ODDS/MATE is an analytics and trading-interface product for prediction markets, not a sportsbook or casino. It does not set odds or take the other side of bets.
 - Company: ODDSMATE Inc.
-- Category: consumer fintech / trading intelligence.
+- Category: conversational AI for prediction-market and sports odds, delivered over iMessage.

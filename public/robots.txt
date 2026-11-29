@@ -1,5 +1,5 @@
 # ODDS/MATE - robots.txt
-# Single-page marketing site; everything public is welcome to crawl.
+# Marketing site; everything public is welcome to crawl.
 
 User-agent: *
 Allow: /
@@ -37,4 +37,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://www.oddsmate.ai/sitemap.xml
+Sitemap: https://oddsmate.ai/sitemap.xml

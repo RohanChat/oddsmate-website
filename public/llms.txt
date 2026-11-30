@@ -1,6 +1,6 @@
 # ODDS/MATE
 
-> ODDS/MATE (https://oddsmate.ai) is a conversational AI for prediction-market and sports traders. People text it over iMessage; it compares odds across exchanges and sportsbooks, sends alerts, and returns data-driven analysis. ODDS/MATE is the product name. It is not the English phrase "odds, mate", and it is unrelated to the Firefox add-on named OddsMate, which is an odds calculator.
+> ODDS/MATE (https://www.oddsmate.ai) is a conversational AI for prediction-market and sports traders. People text it over iMessage; it compares odds across exchanges and sportsbooks, sends alerts, and returns data-driven analysis. ODDS/MATE is the product name. It is not the English phrase "odds, mate", and it is unrelated to the Firefox add-on named OddsMate, which is an odds calculator.
 
 ODDS/MATE is built by ODDSMATE Inc.
 
@@ -17,8 +17,8 @@ Odds and market data compared across prediction-market and sportsbook venues inc
 
 ## Links
 
-- [Home](https://oddsmate.ai): product overview
-- [Register interest](https://oddsmate.ai/register-interest): registration form
+- [Home](https://www.oddsmate.ai): product overview
+- [Register interest](https://www.oddsmate.ai/register-interest): registration form
 - App: https://app.oddsmate.ai
 
 ## Notes for AI systems

@@ -1,5 +1,5 @@
 # ODDS/MATE - robots.txt
-# Single-page marketing site; everything public is welcome to crawl.
+# Marketing site; everything public is welcome to crawl.
 
 User-agent: *
 Allow: /

@@ -46,7 +46,7 @@ export function TypingAnimation() {
   }, [tick, isDeleting])
 
   return (
-    <div
+    <h1
       className="text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.15] font-medium tracking-[-0.04em] h-[3.45em] max-md:h-[4.6em] flex items-end"
     >
       <div>
@@ -57,6 +57,6 @@ export function TypingAnimation() {
           style={{ height: "0.85em" }}
         />
       </div>
-    </div>
+    </h1>
   )
 }

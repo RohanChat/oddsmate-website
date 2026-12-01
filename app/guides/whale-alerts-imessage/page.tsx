@@ -183,6 +183,21 @@ export default function WhaleAlertsImessagePage() {
       </p>
 
       <h2 id="comparison">Side-by-side</h2>
+      <div className="comparison-cards">
+        {columns.map((column, index) => (
+          <section key={column} className="comparison-card">
+            <h3>{column}</h3>
+            <dl>
+              {rows.map((row) => (
+                <div key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>{row.cells[index]}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
       <div className="table-wrap">
         <table aria-labelledby="comparison">
           <thead>

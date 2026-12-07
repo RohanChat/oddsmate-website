@@ -29,3 +29,24 @@ export const REGISTER_INTEREST_OG_IMAGE = {
   height: 630,
   alt: "Early Access to ODDS/MATE",
 } as const
+
+export const ABOUT_PATH = "/about"
+
+export const ABOUT_TITLE = "About ODDS/MATE"
+
+export const ABOUT_DESCRIPTION =
+  "What ODDS/MATE is, the venues it covers, and how it differs from a sportsbook or from oddsmate.com.au."
+
+export const FAQ_PATH = "/faq"
+
+export const FAQ_TITLE = "ODDS/MATE FAQ"
+
+export const FAQ_DESCRIPTION =
+  "Plain answers about what ODDS/MATE is, which venues it covers, how alerts work, and how it differs from a sportsbook."
+
+export const IMESSAGE_GUIDE_PATH = "/guides/whale-alerts-imessage"
+
+export const IMESSAGE_GUIDE_TITLE = "Prediction market alerts on iMessage"
+
+export const IMESSAGE_GUIDE_DESCRIPTION =
+  "A factual comparison of iMessage and text-based prediction-market tools: ODDS/MATE, DOPE, Predicts and Linq."

@@ -1,4 +1,5 @@
 import {
+  FAQ_PATH,
   ORGANIZATION_NAME,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -62,5 +63,49 @@ export const structuredData = {
 }
 
 export function structuredDataJson() {
-  return JSON.stringify(structuredData).replace(/</g, "\\u003c")
+  return jsonLd(structuredData)
+}
+
+export type FaqEntry = {
+  question: string
+  answer: string
+}
+
+export function webPageJson(page: {
+  name: string
+  description: string
+  path: string
+}) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.name,
+    description: page.description,
+    url: `${SITE_URL}${page.path}`,
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
+  })
+}
+
+export function faqPageJson(items: readonly FaqEntry[]) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}${FAQ_PATH}#faq`,
+    url: `${SITE_URL}${FAQ_PATH}`,
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  })
+}
+
+function jsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c")
 }

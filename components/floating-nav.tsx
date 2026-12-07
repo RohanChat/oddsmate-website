@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState, useRef, useCallback } from "react"
-import { SiteNavLinks } from "@/components/site-nav-links"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
 
@@ -81,12 +80,9 @@ export function FloatingNav() {
 
   return (
     <nav
-      aria-label="Primary"
       className={cn(
-        "fixed top-0 left-0 right-0 z-[200] flex transition-all duration-500",
-        scrolled
-          ? "flex-row flex-wrap items-center justify-between"
-          : "flex-col items-center"
+        "fixed top-0 left-0 right-0 z-[200] flex items-center transition-all duration-500",
+        scrolled ? "justify-between" : "justify-center"
       )}
       style={{
         padding: `${navPy}px clamp(16px, 4vw, 40px)`,
@@ -122,14 +118,6 @@ export function FloatingNav() {
           style={{ filter: isHero ? "brightness(1)" : "brightness(0.92)" }}
         />
       </div>
-
-      <SiteNavLinks
-        className={cn(
-          scrolled
-            ? "order-3 w-full md:order-none md:w-auto md:flex-1 md:justify-end md:px-6"
-            : "mt-3 px-4"
-        )}
-      />
 
       {/* CTA button */}
       <button

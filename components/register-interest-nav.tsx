@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { SiteNavLinks } from "@/components/site-nav-links"
 import { cn } from "@/lib/utils"
 
 export function RegisterInterestNav() {
@@ -30,8 +29,7 @@ export function RegisterInterestNav() {
 
   return (
     <nav
-      aria-label="Primary"
-      className="fixed top-0 left-0 right-0 z-[200] flex flex-wrap items-center justify-between gap-y-2"
+      className="fixed top-0 left-0 right-0 z-[200] flex items-center justify-between"
       style={{
         padding: "10px clamp(16px, 4vw, 40px)",
         background: "rgba(255,255,255,0.04)",
@@ -57,8 +55,6 @@ export function RegisterInterestNav() {
           }}
         />
       </Link>
-
-      <SiteNavLinks className="order-3 w-full md:order-none md:w-auto md:flex-1 md:justify-end md:px-6" />
 
       <button
         onClick={openPopup}

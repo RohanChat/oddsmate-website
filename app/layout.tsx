@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Victor_Mono } from 'next/font/google'
 
+import { WaitlistConversion } from '@/components/waitlist-conversion'
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import { structuredDataJson } from '@/lib/structured-data'
 
@@ -77,7 +78,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: structuredDataJson() }}
         />
       </head>
-      <body className="font-sans antialiased overflow-x-hidden">{children}</body>
+      <body className="font-sans antialiased overflow-x-hidden">
+        <WaitlistConversion />
+        {children}
+      </body>
     </html>
   )
 }

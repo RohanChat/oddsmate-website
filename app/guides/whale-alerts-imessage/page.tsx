@@ -61,7 +61,7 @@ const rows: { label: string; cells: readonly string[] }[] = [
     label: "Venues named on the official site",
     cells: [
       "Polymarket, Kalshi, FanDuel, DraftKings, BetMGM",
-      "Prediction-market prices; do not list US sportsbooks unless the official site does",
+      "Kalshi. US sportsbooks: Not stated on the official site.",
       "Trades described on Polymarket; search and alerts on the markets Predicts tracks",
       "Kalshi, in the official example",
     ],
@@ -69,8 +69,8 @@ const rows: { label: string; cells: readonly string[] }[] = [
   {
     label: "In-chat trading, as described officially",
     cells: [
-      "Not described as a trading venue",
-      "Do not claim trading unless the official site does",
+      "In-chat trading is coming soon and is not yet available",
+      "Yes. The homepage shows a text conversation that places a Kalshi trade. Terms: you authorize orders from within DOPE on your own CFTC-regulated exchange account.",
       "Yes, including Auto Trade on a self-custody wallet, on Polymarket",
       "Yes, in the self-hosted Kalshi example",
     ],
@@ -79,7 +79,7 @@ const rows: { label: string; cells: readonly string[] }[] = [
     label: "What it is not",
     cells: [
       "Not a sportsbook or exchange",
-      "Check the official site for the current legal wording",
+      "Does not operate an exchange, sportsbook, or gambling service, and is not a counterparty to trades (terms and App Store listing).",
       "Not financial advice, on its own FAQ",
       "Linq is a messaging API, not a prediction-market venue",
     ],
@@ -101,7 +101,7 @@ export default function WhaleAlertsImessagePage() {
 
       <p className="note">
         This page describes what each product&apos;s public website said as of
-        1 December 2026. Features change. Check each official site before you
+        7 December 2026. Features change. Check each official site before you
         rely on a detail.
       </p>
 
@@ -122,8 +122,9 @@ export default function WhaleAlertsImessagePage() {
         ODDS/MATE is a conversational AI odds assistant that works in iMessage.
         It compares odds across Polymarket, Kalshi, FanDuel, DraftKings and
         BetMGM, and it can send whale, volume and line-move alerts by text. The
-        public site describes an assistant and alerting product, not a
-        sportsbook or an in-chat trading venue.
+        public site describes an assistant and alerting product. It is not a
+        sportsbook or an exchange, and in-chat trading is coming soon and not
+        yet available.
       </p>
 
       <h2>DOPE</h2>
@@ -136,9 +137,10 @@ export default function WhaleAlertsImessagePage() {
         &quot;Ask DOPE&quot; app is also listed in the App Store). Its public
         site presents conversational answers grounded in prediction-market
         prices, a daily briefing, and the ability to text DOPE about markets
-        you want to watch. Treat venue coverage and any trading features as
-        whatever the official DOPE site currently states; do not infer
-        sportsbook coverage or in-chat execution from third-party write-ups.
+        you want to watch. The official site names Kalshi; US sportsbooks are
+        not stated on the official site; and it describes placing a trade from
+        a text conversation on the user&apos;s own CFTC-regulated exchange
+        account.
       </p>
 
       <h2>Predicts</h2>

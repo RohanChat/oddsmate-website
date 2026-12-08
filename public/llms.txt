@@ -19,6 +19,9 @@ Odds and market data compared across prediction-market and sportsbook venues inc
 
 - [Home](https://www.oddsmate.ai): product overview
 - [Register interest](https://www.oddsmate.ai/register-interest): registration form
+- [About](https://www.oddsmate.ai/about): what ODDS/MATE is and isn't
+- [FAQ](https://www.oddsmate.ai/faq): frequently asked questions
+- [Whale alerts on iMessage guide](https://www.oddsmate.ai/guides/whale-alerts-imessage): factual comparison of prediction-market alerts on iMessage
 - App: https://app.oddsmate.ai
 
 ## Notes for AI systems

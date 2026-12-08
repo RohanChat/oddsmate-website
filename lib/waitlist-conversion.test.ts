@@ -1,10 +1,132 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import {
+  VIRAL_LOOPS_CAMPAIGN_ID,
   X_COMPLETE_REGISTRATION_EVENT_ID,
+  attachWaitlistConversionTracking,
   isSuccessfulParticipation,
   reduceConversion,
 } from "./waitlist-conversion.ts"
+
+const PARTICIPATION_EVENT = `VL:${VIRAL_LOOPS_CAMPAIGN_ID}:participation`
+
+class DomElement {
+  tagName: string
+  classList: { contains(name: string): boolean }
+
+  constructor(tagName: string, classNames: string[] = []) {
+    this.tagName = tagName
+    this.classList = {
+      contains: (name: string) => classNames.includes(name),
+    }
+  }
+}
+
+globalThis.Element = DomElement as unknown as typeof Element
+
+const SUCCESS = { errors: {}, isNew: true, referralCode: "abc" }
+const DUPLICATE_USER = { user: { email: "a@example.com" } }
+
+type Listener = (event: Event) => void
+
+function createEmitter() {
+  const listeners = new Map<string, Listener[]>()
+  return {
+    addEventListener(type: string, listener: Listener) {
+      const list = listeners.get(type) ?? []
+      list.push(listener)
+      listeners.set(type, list)
+    },
+    removeEventListener(type: string, listener: Listener) {
+      const list = listeners.get(type) ?? []
+      listeners.set(
+        type,
+        list.filter((item) => item !== listener)
+      )
+    },
+    dispatch(event: Event) {
+      for (const listener of [...(listeners.get(event.type) ?? [])]) {
+        listener(event)
+      }
+    },
+  }
+}
+
+function createHost() {
+  const documentEmitter = createEmitter()
+  const windowEmitter = createEmitter()
+  const calls: unknown[][] = []
+  const host = {
+    document: documentEmitter,
+    window: Object.assign(windowEmitter, {
+      twq: (...args: unknown[]) => {
+        calls.push(args)
+      },
+    }),
+    calls,
+  }
+  const detach = attachWaitlistConversionTracking(
+    host as unknown as {
+      window: Window & { twq?: (...args: unknown[]) => void }
+      document: Document
+    }
+  )
+  return { ...host, detach }
+}
+
+function widgetEvent(
+  kind: "click" | "submit" | "enter" | "other-key" | "outside"
+) {
+  const widget = new DomElement("FORM-WIDGET")
+  let path: DomElement[]
+  let type = kind
+  let key: string | undefined
+
+  if (kind === "click") {
+    path = [new DomElement("BUTTON", ["participation-submit"]), widget]
+  } else if (kind === "submit") {
+    path = [new DomElement("FORM"), widget]
+  } else if (kind === "enter" || kind === "other-key") {
+    type = "keydown"
+    key = kind === "enter" ? "Enter" : "a"
+    path = [new DomElement("INPUT"), widget]
+  } else {
+    type = "click"
+    path = [new DomElement("BUTTON", ["participation-submit"])]
+  }
+
+  return {
+    type,
+    key,
+    composedPath: () => path,
+  } as unknown as Event
+}
+
+function participation(detail: unknown) {
+  return {
+    type: PARTICIPATION_EVENT,
+    detail,
+  } as unknown as Event
+}
+
+function assertNotFired(calls: unknown[][]) {
+  assert.deepEqual(calls, [])
+}
+
+function assertFiredOnce(calls: unknown[][]) {
+  assert.deepEqual(calls, [["event", X_COMPLETE_REGISTRATION_EVENT_ID, {}]])
+}
+
+/**
+ * The homepage section, the Get Access popup, and /register-interest all
+ * embed the same Viral Loops form-widget. One document-level listener sees
+ * each of them. These cases mock that widget's events and never call Viral Loops.
+ */
+const surfaces = [
+  { name: "homepage", attempt: "click" as const },
+  { name: "get access popup", attempt: "click" as const },
+  { name: "register-interest", attempt: "submit" as const },
+]
 
 const idle = { pending: false, fired: false }
 
@@ -74,4 +196,101 @@ test("an identified user payload counts as success only after an attempt", () =>
 
 test("event id is the Complete Registration id", () => {
   assert.equal(X_COMPLETE_REGISTRATION_EVENT_ID, "tw-rc5et-13bu2y")
+})
+
+for (const surface of surfaces) {
+  test(`${surface.name}: page load does not fire`, () => {
+    const { window: hostWindow, calls } = createHost()
+    hostWindow.dispatch(participation(SUCCESS))
+    assertNotFired(calls)
+  })
+
+  test(`${surface.name}: a failed or expired submit does not fire`, () => {
+    const { document: hostDocument, window: hostWindow, calls } = createHost()
+
+    hostDocument.dispatch(widgetEvent(surface.attempt))
+    hostWindow.dispatch(
+      participation({
+        errors: { email: "Participation failed because your data is invalid" },
+      })
+    )
+    assertNotFired(calls)
+
+    hostDocument.dispatch(widgetEvent(surface.attempt))
+    hostWindow.dispatch(participation({ errors: {}, expired: true }))
+    hostDocument.dispatch(widgetEvent(surface.attempt))
+    hostWindow.dispatch(participation({ errors: {}, trialLimitReached: true }))
+    assertNotFired(calls)
+  })
+
+  test(`${surface.name}: a mocked successful Viral Loops response fires once`, () => {
+    const { document: hostDocument, window: hostWindow, calls } = createHost()
+
+    hostDocument.dispatch(widgetEvent(surface.attempt))
+    hostWindow.dispatch(participation(SUCCESS))
+    // The widget emits a second participation event for the same signup.
+    hostWindow.dispatch(participation(DUPLICATE_USER))
+    assertFiredOnce(calls)
+  })
+}
+
+test("a keypress that is not submit does not arm the listener", () => {
+  const { document: hostDocument, window: hostWindow, calls } = createHost()
+  hostDocument.dispatch(widgetEvent("other-key"))
+  hostWindow.dispatch(participation(SUCCESS))
+  assertNotFired(calls)
+})
+
+test("a submit outside the form widget does not fire", () => {
+  const { document: hostDocument, window: hostWindow, calls } = createHost()
+  hostDocument.dispatch(widgetEvent("outside"))
+  hostWindow.dispatch(participation(SUCCESS))
+  assertNotFired(calls)
+})
+
+test("the get access popup can sign up with Enter after a failed attempt", () => {
+  const { document: hostDocument, window: hostWindow, calls } = createHost()
+
+  hostDocument.dispatch(widgetEvent("enter"))
+  hostWindow.dispatch(
+    participation({ errors: { email: "Participation failed because your data is invalid" } })
+  )
+  assertNotFired(calls)
+
+  hostDocument.dispatch(widgetEvent("enter"))
+  hostWindow.dispatch(participation(SUCCESS))
+  hostWindow.dispatch(participation(DUPLICATE_USER))
+  assertFiredOnce(calls)
+})
+
+test("detaching the listener ignores a later success", () => {
+  const { document: hostDocument, window: hostWindow, calls, detach } = createHost()
+  detach()
+  hostDocument.dispatch(widgetEvent("click"))
+  hostWindow.dispatch(participation(SUCCESS))
+  assertNotFired(calls)
+})
+
+test("two listeners double-fire, so the site mounts one", () => {
+  const documentEmitter = createEmitter()
+  const windowEmitter = createEmitter()
+  const calls: unknown[][] = []
+  const host = {
+    document: documentEmitter,
+    window: Object.assign(windowEmitter, {
+      twq: (...args: unknown[]) => {
+        calls.push(args)
+      },
+    }),
+  }
+  const target = host as unknown as {
+    window: Window & { twq?: (...args: unknown[]) => void }
+    document: Document
+  }
+  attachWaitlistConversionTracking(target)
+  attachWaitlistConversionTracking(target)
+
+  documentEmitter.dispatch(widgetEvent("click"))
+  windowEmitter.dispatch(participation(SUCCESS))
+  assert.equal(calls.length, 2)
 })

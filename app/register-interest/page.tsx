@@ -1,7 +1,6 @@
 import { BackgroundEffects } from "@/components/background-effects"
 import { WaitlistSection } from "@/components/waitlist-section"
 import { RegisterInterestNav } from "@/components/register-interest-nav"
-import { RegisterInterestConversion } from "@/components/register-interest-conversion"
 import {
   REGISTER_INTEREST_DESCRIPTION,
   REGISTER_INTEREST_OG_IMAGE,
@@ -44,7 +43,6 @@ export const metadata: Metadata = {
 export default function RegisterInterestPage() {
   return (
     <>
-      <RegisterInterestConversion />
       <BackgroundEffects />
       <RegisterInterestNav />
 

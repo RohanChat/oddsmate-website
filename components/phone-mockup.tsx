@@ -5,76 +5,61 @@ import { cn } from "@/lib/utils"
 
 const screens = [
   {
-    inputText: "Search any market...",
+    inputText: "Ask about tonight...",
     messages: [
-      { type: "user", text: "What are the odds on Lakers winning tonight?" },
-      { type: "ai", text: "Checking 6 books..." },
+      { type: "user", text: "What should I bet on tonight?" },
+      { type: "ai", text: "Checking the board..." },
       {
         type: "data",
-        header: "Best Lines -- Lakers ML",
+        header: "Tonight",
         rows: [
-          { label: "FanDuel", value: "-145", variant: "up" as const },
-          { label: "DraftKings", value: "-150", variant: "neutral" as const },
-          { label: "BetMGM", value: "-148", variant: "neutral" as const },
-          { label: "Kalshi", value: "-152", variant: "neutral" as const },
+          { label: "Best price", value: "22¢", variant: "up" as const },
+          { label: "Book A", value: "-145", variant: "neutral" as const },
+          { label: "Book B", value: "-150", variant: "neutral" as const },
         ],
       },
       {
         type: "ai",
-        text: "FanDuel has the best line. Want me to set an alert if it moves?",
+        text: "Best price 22¢. Book A -145 / Book B -150.",
       },
     ],
   },
   {
-    inputText: "Add to watchlist...",
+    inputText: "Set an alert...",
     messages: [
       {
         type: "ai",
-        text: '🚨 WHALE ALERT: $250k just hit YES on "Fed cuts rates in March"',
+        text: "Whale trade just hit. Price moved from 62% to 68% in 3 minutes.",
       },
-      { type: "ai", text: "Line moved from 62% to 68% in 3 minutes" },
       {
         type: "data",
-        header: "Volume Spike Detected",
+        header: "Volume spike",
         rows: [
-          { label: "Last Hour Volume", value: "340%", variant: "up" as const },
-          { label: "Avg Position Size", value: "$48k", variant: "up" as const },
-          { label: "Sentiment Shift", value: "Bullish", variant: "up" as const },
+          { label: "Last hour", value: "340%", variant: "up" as const },
+          { label: "Avg size", value: "$48k", variant: "up" as const },
+          { label: "Price move", value: "+6 pts", variant: "up" as const },
         ],
       },
       {
         type: "ai",
-        text: "This is a suspected insider trade. Your position is up 12%.",
+        text: "Volume and the price moved together. The alert is in this thread.",
       },
     ],
   },
   {
-    inputText: "Ask about any market...",
+    inputText: "Ask why it moved...",
     messages: [
-      { type: "user", text: "Which way should I trade on the fed decision?" },
-      { type: "ai", text: "Analyzing historical data..." },
+      { type: "user", text: "Why is this price moving?" },
+      { type: "ai", text: "Fair price against the market:" },
       {
         type: "data",
-        header: "Fed Rate Decision Analysis",
+        header: "The number",
         rows: [
+          { label: "Fair price", value: "31¢", variant: "up" as const },
+          { label: "Market", value: "22¢", variant: "neutral" as const },
           {
-            label: "GDP Slowdown Cuts",
-            value: "14/18 (78%)",
-            variant: "up" as const,
-          },
-          {
-            label: "Best Odds",
-            value: "Polymarket 62c",
-            variant: "up" as const,
-          },
-          {
-            label: "Kalshi",
-            value: "58c",
-            variant: "neutral" as const,
-          },
-          {
-            label: "Expected Value",
-            value: "+$0.16/share",
+            label: "Gap",
+            value: "+9¢",
             variant: "up" as const,
             highlight: true,
           },
@@ -82,32 +67,24 @@ const screens = [
       },
       {
         type: "ai",
-        text: "The Fed has cut 14 of 18 times when GDP slowed. Polymarket has the best odds at 62c.",
+        text: "Rest and travel are not in the price yet. I would take 22¢.",
       },
     ],
   },
   {
-    inputText: "Execute trade for 500 USDC...",
+    inputText: "Reply go to place it...",
     messages: [
-      { type: "user", text: "Execute the arb we discussed" },
-      { type: "ai", text: "Executing cross-exchange arbitrage..." },
+      { type: "user", text: "go" },
+      { type: "ai", text: "Placing the trade from this thread." },
       {
         type: "data",
-        header: "Trade Executed",
+        header: "Trade placed",
         rows: [
+          { label: "Price", value: "22¢", variant: "neutral" as const },
+          { label: "Confirmed", value: "by you", variant: "neutral" as const },
           {
-            label: "Polymarket (YES)",
-            value: "500 USDC @ 48c",
-            variant: "neutral" as const,
-          },
-          {
-            label: "Kalshi (NO)",
-            value: "500 USDC @ 54c",
-            variant: "neutral" as const,
-          },
-          {
-            label: "Profit Locked",
-            value: "+$12.00",
+            label: "Status",
+            value: "Placed",
             variant: "up" as const,
             highlight: true,
           },
@@ -115,7 +92,7 @@ const screens = [
       },
       {
         type: "ai",
-        text: "Trade confirmed. Positions synced to your portfolio.",
+        text: "Trade placed. Settlement stays in your messages.",
       },
     ],
   },

@@ -134,7 +134,7 @@ export function FloatingNav() {
             : "opacity-0 translate-x-2.5 pointer-events-none absolute right-10 max-md:right-4 text-[0.85rem] px-7 py-2.5 bg-transparent border-transparent text-foreground"
         )}
       >
-        Get Access
+        Get started
       </button>
     </nav>
   )

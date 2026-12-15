@@ -2,35 +2,10 @@
 
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { featureCopy } from "@/lib/positioning"
 import { PhoneMockup } from "./phone-mockup"
 
-const features = [
-  {
-    number: "01 / Ask",
-    title: "Every market.\nOne text.",
-    description:
-      "Just ask your mate what you want. Best odds across every exchange, in seconds.",
-  },
-  {
-    number: "02 / Alerts",
-    title: "Tapped in.",
-    description:
-      "Whale trades, insider bets, volume spikes — pushed to your lock screen before it's priced in.",
-  },
-  {
-    number: "03 / Analysis",
-    title: "Your pocket\nquant.",
-    description:
-      "Your mate pulls the data, spots the patterns, and gives you the analysis that matters.",
-  },
-  {
-    number: "04 / Execute",
-    title: "Trade from\nyour texts.",
-    description:
-      "From signal to settlement without leaving your messages.",
-    badge: "Coming Soon",
-  },
-]
+const features = featureCopy
 
 const NUM_FEATURES = 4
 
@@ -120,11 +95,6 @@ export function FeaturesSection() {
               <p className="text-[1.05rem] leading-relaxed text-muted-foreground font-normal max-w-[440px] max-md:text-[0.85rem] max-md:leading-normal">
                 {feature.description}
               </p>
-              {feature.badge && (
-                <span className="inline-block text-[0.7rem] text-primary border border-primary/30 px-3.5 py-1 rounded-full mt-3 font-semibold uppercase tracking-[1px] max-md:text-[0.6rem] max-md:mt-2">
-                  {feature.badge}
-                </span>
-              )}
             </div>
           ))}
         </div>

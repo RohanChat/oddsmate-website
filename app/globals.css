@@ -545,6 +545,20 @@ form-widget * {
   margin-bottom: 0.75rem;
 }
 
+.content-page h3 {
+  color: hsl(var(--foreground));
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.content-page strong {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
 .content-page p,
 .content-page ul,
 .content-page .note {

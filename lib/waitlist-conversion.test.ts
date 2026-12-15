@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { ATTRIBUTION_STORAGE_KEY } from "./attribution.ts"
 import {
   VIRAL_LOOPS_CAMPAIGN_ID,
   X_COMPLETE_REGISTRATION_EVENT_ID,
@@ -52,17 +53,25 @@ function createEmitter() {
   }
 }
 
-function createHost() {
+function createHost(extras?: {
+  localStorage?: { getItem(key: string): string | null }
+  navigator?: { sendBeacon?: (url: string, data?: BodyInit | null) => boolean }
+  fetch?: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
+}) {
   const documentEmitter = createEmitter()
   const windowEmitter = createEmitter()
   const calls: unknown[][] = []
+  const windowObject = Object.assign(windowEmitter, {
+    twq: (...args: unknown[]) => {
+      calls.push(args)
+    },
+  })
+  if (extras?.localStorage) windowObject.localStorage = extras.localStorage
+  if (extras?.navigator) windowObject.navigator = extras.navigator
+  if (extras?.fetch) windowObject.fetch = extras.fetch
   const host = {
     document: documentEmitter,
-    window: Object.assign(windowEmitter, {
-      twq: (...args: unknown[]) => {
-        calls.push(args)
-      },
-    }),
+    window: windowObject,
     calls,
   }
   const detach = attachWaitlistConversionTracking(
@@ -269,6 +278,126 @@ test("detaching the listener ignores a later success", () => {
   hostDocument.dispatch(widgetEvent("click"))
   hostWindow.dispatch(participation(SUCCESS))
   assertNotFired(calls)
+})
+
+const STORED_TOUCH = {
+  utm_source: "perplexity",
+  utm_medium: "directory",
+  utm_campaign: "aeo",
+  utm_term: null,
+  utm_content: null,
+  referrer: "https://www.perplexity.ai/",
+  referrer_host: "www.perplexity.ai",
+  landing_path: "/?utm_source=perplexity&utm_medium=directory&utm_campaign=aeo",
+  twclid: null,
+  gclid: null,
+  timestamp: "2026-03-01T00:00:00.000Z",
+  channel: "directory",
+}
+
+function attributionStorage(extra: Record<string, unknown> = {}) {
+  const raw = JSON.stringify({
+    ...extra,
+    first: { ...STORED_TOUCH, ...((extra.first as object) ?? {}) },
+    last: STORED_TOUCH,
+  })
+  return {
+    getItem(key: string) {
+      return key === ATTRIBUTION_STORAGE_KEY ? raw : null
+    },
+  }
+}
+
+test("a successful signup reports stored attribution once and omits email and phone", async () => {
+  const beacons: Array<{ url: string; data: Blob }> = []
+  const { document: hostDocument, window: hostWindow, calls } = createHost({
+    localStorage: attributionStorage({
+      email: "person@example.com",
+      phone: "+15555550123",
+      first: { email: "person@example.com", phone: "+15555550123" },
+    }),
+    navigator: {
+      sendBeacon(url: string, data?: BodyInit | null) {
+        beacons.push({ url, data: data as Blob })
+        return true
+      },
+    },
+  })
+
+  hostDocument.dispatch(widgetEvent("submit"))
+  hostWindow.dispatch(
+    participation({
+      user: { email: "person@example.com", phone: "+15555550123" },
+    })
+  )
+  hostWindow.dispatch(participation(DUPLICATE_USER))
+
+  assertFiredOnce(calls)
+  assert.equal(beacons.length, 1)
+  assert.equal(beacons[0].url, "/api/signup-attribution")
+  const body = JSON.parse(await beacons[0].data.text())
+  assert.deepEqual(Object.keys(body).sort(), ["first", "last"])
+  assert.equal(body.first.utm_source, "perplexity")
+  assert.equal(body.last.utm_campaign, "aeo")
+  assert.equal(JSON.stringify(body).includes("person@example.com"), false)
+  assert.equal(JSON.stringify(body).includes("+15555550123"), false)
+  assert.equal(body.first.email, undefined)
+  assert.equal(body.first.phone, undefined)
+})
+
+test("page load and a failed signup do not report attribution", () => {
+  let beaconed = 0
+  const { document: hostDocument, window: hostWindow, calls } = createHost({
+    localStorage: attributionStorage(),
+    navigator: {
+      sendBeacon() {
+        beaconed += 1
+        return true
+      },
+    },
+  })
+
+  hostWindow.dispatch(participation(SUCCESS))
+  hostDocument.dispatch(widgetEvent("click"))
+  hostWindow.dispatch(
+    participation({ errors: { email: "Participation failed because your data is invalid" } })
+  )
+  assertNotFired(calls)
+  assert.equal(beaconed, 0)
+})
+
+test("the X event still fires once when attribution storage throws", () => {
+  const sequence: string[] = []
+  const { document: hostDocument, window: hostWindow, calls } = createHost({
+    localStorage: {
+      getItem() {
+        sequence.push("read")
+        throw new Error("storage blocked")
+      },
+    },
+    navigator: {
+      sendBeacon() {
+        sequence.push("beacon")
+        throw new Error("beacon failed")
+      },
+    },
+    fetch() {
+      sequence.push("fetch")
+      throw new Error("fetch failed")
+    },
+  })
+  const originalTwq = hostWindow.twq
+  hostWindow.twq = (...args: unknown[]) => {
+    sequence.push("x")
+    originalTwq(...args)
+  }
+
+  hostDocument.dispatch(widgetEvent("click"))
+  hostWindow.dispatch(participation(SUCCESS))
+  hostWindow.dispatch(participation(DUPLICATE_USER))
+
+  assertFiredOnce(calls)
+  assert.deepEqual(sequence, ["x", "read"])
 })
 
 test("two listeners double-fire, so the site mounts one", () => {

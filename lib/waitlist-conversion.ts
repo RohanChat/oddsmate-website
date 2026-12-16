@@ -1,3 +1,5 @@
+import { sendSignupAttribution } from "./attribution"
+
 export const VIRAL_LOOPS_CAMPAIGN_ID = "ArwbyWM6Vu8sn8nmtKOoxV1swp4"
 
 export const X_COMPLETE_REGISTRATION_EVENT_ID = "tw-rc5et-13bu2y"
@@ -91,7 +93,8 @@ export function trackCompleteRegistration(twq: Twq | undefined) {
  * Listens for a real submit on the Viral Loops form widget, then fires the
  * X Complete Registration event only after that submit is accepted.
  * Page load (including a returning visitor already on the thank-you state)
- * and failed submits do not fire.
+ * and failed submits do not fire. A successful signup also reports stored
+ * attribution; a failure there cannot block or repeat the X event.
  */
 export function attachWaitlistConversionTracking(target: {
   window: Window & { twq?: Twq }
@@ -108,7 +111,13 @@ export function attachWaitlistConversionTracking(target: {
     const detail = (event as CustomEvent).detail
     const next = reduceConversion(state, { type: "participation", detail })
     state = { pending: next.pending, fired: next.fired }
-    if (next.shouldFire) trackCompleteRegistration(target.window.twq)
+    if (!next.shouldFire) return
+    trackCompleteRegistration(target.window.twq)
+    try {
+      sendSignupAttribution(target.window)
+    } catch {
+      // Attribution is fire-and-forget. It must not affect the X event.
+    }
   }
 
   target.document.addEventListener("click", onAttempt, true)

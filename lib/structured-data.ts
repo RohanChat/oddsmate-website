@@ -1,19 +1,18 @@
 import {
   FAQ_PATH,
   ORGANIZATION_NAME,
-  SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site"
 
-const organizationId = `${SITE_URL}/#organization`
-const websiteId = `${SITE_URL}/#website`
-const applicationId = `${SITE_URL}/#app`
+export const organizationId = `${SITE_URL}/#org`
+export const websiteId = `${SITE_URL}/#site`
+export const applicationId = `${SITE_URL}/#app`
+
+const logoUrl = `${SITE_URL}/images/oddsmate-logo.png`
 
 /**
- * Factual description of the product already stated on the site.
- * Omits pricing, trials, waitlist status, ratings, accuracy figures,
- * and insider claims. No sameAs: the site does not link social profiles.
+ * Sitewide graph. No aggregateRating: the site has no review corpus to cite.
  */
 export const structuredData = {
   "@context": "https://schema.org",
@@ -21,23 +20,24 @@ export const structuredData = {
     {
       "@type": "Organization",
       "@id": organizationId,
-      name: ORGANIZATION_NAME,
+      name: SITE_NAME,
+      legalName: ORGANIZATION_NAME,
       url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/oddsmate-logo.png`,
+      logo: logoUrl,
+      sameAs: ["https://x.com/oddsmate_ai"],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Los Angeles",
+        addressRegion: "CA",
+        addressCountry: "US",
       },
-      brand: {
-        "@type": "Brand",
-        name: SITE_NAME,
-      },
+      email: "info@oddsmate.ai",
     },
     {
       "@type": "WebSite",
       "@id": websiteId,
-      name: SITE_NAME,
       url: SITE_URL,
-      description: SITE_DESCRIPTION,
+      name: SITE_NAME,
       publisher: {
         "@id": organizationId,
       },
@@ -46,18 +46,30 @@ export const structuredData = {
       "@type": "SoftwareApplication",
       "@id": applicationId,
       name: SITE_NAME,
-      url: SITE_URL,
-      applicationCategory: "FinanceApplication",
-      description: SITE_DESCRIPTION,
-      provider: {
-        "@id": organizationId,
+      alternateName: ["OddsMate", "Odds Mate AI"],
+      applicationCategory: "SportsApplication",
+      applicationSubCategory: "AI sports trading agent",
+      operatingSystem: "iOS, iPadOS, macOS (iMessage)",
+      description:
+        "ODDS/MATE is an all-in-one AI sports trading agent you text in iMessage. It researches games, finds markets, explains prices, gives picks with reasoning, sends whale, volume and price-move alerts, and places trades by text.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free to start",
       },
       featureList: [
-        "Compare odds across Polymarket, Kalshi, FanDuel, DraftKings and BetMGM",
-        "Ask about a market by text and get the best available odds",
-        "Alerts for whale trades, volume spikes and line movement, sent by text",
-        "Analysis of market data, including historical base rates, expected value and sentiment",
+        "Sports research by text",
+        "Market finder",
+        "Fair price vs market price analysis",
+        "Picks with reasoning",
+        "Whale, volume and price-move alerts",
+        "Trades placed by text",
       ],
+      publisher: {
+        "@id": organizationId,
+      },
+      url: SITE_URL,
     },
   ],
 }
@@ -87,12 +99,11 @@ export function webPageJson(page: {
   })
 }
 
-export function faqPageJson(items: readonly FaqEntry[]) {
-  return jsonLd({
-    "@context": "https://schema.org",
+export function faqNode(items: readonly FaqEntry[], path: string) {
+  return {
     "@type": "FAQPage",
-    "@id": `${SITE_URL}${FAQ_PATH}#faq`,
-    url: `${SITE_URL}${FAQ_PATH}`,
+    "@id": `${SITE_URL}${path}#faq`,
+    url: `${SITE_URL}${path}`,
     isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
     mainEntity: items.map((item) => ({
@@ -103,6 +114,16 @@ export function faqPageJson(items: readonly FaqEntry[]) {
         text: item.answer,
       },
     })),
+  }
+}
+
+export function faqPageJson(
+  items: readonly FaqEntry[],
+  path: string = FAQ_PATH
+) {
+  return jsonLd({
+    "@context": "https://schema.org",
+    ...faqNode(items, path),
   })
 }
 

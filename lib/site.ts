@@ -7,7 +7,7 @@ export const ORGANIZATION_NAME = "ODDSMATE Inc."
 export const SITE_TITLE = "ODDS/MATE | AI Odds Assistant on iMessage"
 
 export const SITE_DESCRIPTION =
-  "ODDS/MATE is an AI assistant on iMessage that compares prediction-market and sports odds across Polymarket, Kalshi, FanDuel, DraftKings and BetMGM, and sends alerts by text."
+  "ODDS/MATE is an all-in-one AI sports trading agent in iMessage: research, picks, whale and price-move alerts, and trades placed by text. Free to start."
 
 export const OG_IMAGE = {
   url: "https://www.oddsmate.ai/og-home-simpler.png",
@@ -21,7 +21,7 @@ export const REGISTER_INTEREST_PATH = "/register-interest"
 export const REGISTER_INTEREST_TITLE = "Early Access Waitlist."
 
 export const REGISTER_INTEREST_DESCRIPTION =
-  "Register your interest in ODDS/MATE, an AI assistant on iMessage that compares odds across Polymarket, Kalshi, FanDuel, DraftKings and BetMGM and texts you alerts."
+  "ODDS/MATE is an all-in-one AI sports trading agent you text in iMessage: research, markets, picks, alerts, and trades by text. Free to start."
 
 export const REGISTER_INTEREST_OG_IMAGE = {
   url: "https://www.oddsmate.ai/og-register-interest.png",
@@ -35,18 +35,18 @@ export const ABOUT_PATH = "/about"
 export const ABOUT_TITLE = "About ODDS/MATE"
 
 export const ABOUT_DESCRIPTION =
-  "What ODDS/MATE is, the venues it covers, and how it differs from a sportsbook or from oddsmate.com.au."
+  "ODDS/MATE is an all-in-one AI sports trading agent in iMessage. It researches games, finds markets, gives picks, sends alerts, and places trades by text."
 
 export const FAQ_PATH = "/faq"
 
 export const FAQ_TITLE = "ODDS/MATE FAQ"
 
 export const FAQ_DESCRIPTION =
-  "Plain answers about what ODDS/MATE is, which venues it covers, how alerts work, and how it differs from a sportsbook."
+  "Plain answers about ODDS/MATE, an all-in-one AI sports trading agent in iMessage: research, markets, picks, alerts, and trades placed by text."
 
 export const IMESSAGE_GUIDE_PATH = "/guides/whale-alerts-imessage"
 
 export const IMESSAGE_GUIDE_TITLE = "Prediction market alerts on iMessage"
 
 export const IMESSAGE_GUIDE_DESCRIPTION =
-  "A factual comparison of iMessage and text-based prediction-market tools: ODDS/MATE, DOPE, Predicts and Linq."
+  "Whale and price-move alerts in iMessage from ODDS/MATE, an AI sports trading agent, compared with DOPE, Predicts and Linq."

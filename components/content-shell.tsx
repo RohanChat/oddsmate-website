@@ -2,10 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { BackgroundEffects } from "@/components/background-effects"
-import { SiteFooter } from "@/components/site-footer"
 import { SiteNavLinks } from "@/components/site-nav-links"
-import { CTA_LABEL } from "@/lib/positioning"
-import { REGISTER_INTEREST_PATH } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const navStyle = {
@@ -68,14 +65,14 @@ export function ContentShell({
         />
 
         <Link
-          href={REGISTER_INTEREST_PATH}
+          href="/register-interest"
           className={cn(
             "whitespace-nowrap rounded-full border border-primary/50 bg-primary/20 font-sans text-[0.65rem] font-bold uppercase tracking-[0.06em] text-foreground transition-all duration-300",
             "px-3.5 py-1.5 hover:border-primary/60 hover:bg-primary/30 hover:shadow-[0_0_24px_rgba(156,132,163,0.35)]",
             "md:px-7 md:py-2.5 md:text-[0.85rem]"
           )}
         >
-          {CTA_LABEL}
+          Get Access
         </Link>
       </nav>
 
@@ -88,7 +85,9 @@ export function ContentShell({
         <article className="content-page">{children}</article>
       </main>
 
-      <SiteFooter />
+      <footer className="relative z-[1] flex justify-center py-10 text-[0.8rem] text-muted-foreground">
+        <div>&copy; 2026 ODDSMATE Inc. All rights reserved.</div>
+      </footer>
     </>
   )
 }

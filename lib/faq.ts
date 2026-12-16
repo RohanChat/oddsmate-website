@@ -1,73 +1,65 @@
 import type { FaqEntry } from "@/lib/structured-data"
 
-import { CANONICAL_COPY } from "@/lib/positioning"
-
 /**
  * Visible FAQ copy. The FAQ page and its FAQPage JSON-LD both read this
  * list, so the schema text is the text on the page.
+ * Questions and page structure match the existing FAQ. Answers describe the
+ * trading-agent product and do not name a book or a venue.
  */
 export const faqItems = [
   {
     question: "What is ODDS/MATE?",
-    answer: CANONICAL_COPY,
+    answer:
+      "ODDS/MATE is an all-in-one AI sports trading agent you text in iMessage. It researches games, finds markets, gives picks, sends alerts, and places trades by text.",
   },
   {
-    question: "How do I start?",
+    question: "How does ODDS/MATE work?",
     answer:
-      "Get started at https://www.oddsmate.ai/register-interest, then text ODDS/MATE in iMessage. You sign up on the site and the thread opens on your iPhone, iPad or Mac. There is no separate app to install. It is free to start, and you can ask a question as soon as the thread is open.",
+      "You text it in iMessage. It researches the game, finds the market, explains the price, and gives a pick. It can watch for whale activity, volume or price moves and text you. Reply go and it places the trade.",
   },
   {
-    question: "What can I ask it?",
+    question: "Which platforms does ODDS/MATE cover?",
     answer:
-      'Ask it the decision, not a trivia question. Try "What should I bet on tonight?", "Best spot in the late games?" or "Why is this line moving?" You can also ask for the fair price against the market, the reason for a move, or an alert when a price or a whale trade hits a level you set.',
+      "It finds the market from the text thread and works the price there. This site does not list partner books or venues.",
   },
   {
-    question: "Does ODDS/MATE place trades for me?",
+    question: "Is ODDS/MATE a sportsbook or a betting exchange?",
     answer:
-      "Yes. When a pick is in the thread, reply go to confirm and ODDS/MATE places the trade by text. It does not send an order until you confirm. You can ask a follow-up, change your mind, or pass. Settlement stays in the same messages, so you do not leave iMessage to finish the loop.",
+      "No. It is an AI sports trading agent in iMessage, not a sportsbook or a betting exchange. You confirm a trade by replying go, and it places that trade by text.",
   },
   {
-    question: "What alerts does it send?",
+    question: "What alerts can I receive?",
     answer:
-      "ODDS/MATE sends whale, volume and price-move alerts into your iMessage thread when the move meets the threshold you set. A whale alert is a large trade. A volume alert is a spike in activity. A price-move alert fires when the number jumps. You can ask why it fired and what to do next in the same thread.",
+      "Whale, volume and price-move alerts, sent to you by text.",
   },
   {
-    question: "How does it pick?",
+    question: "Can I place trades or bets through ODDS/MATE?",
     answer:
-      "It researches the game, sets a fair price and compares that price with the market. The pick shows the gap and the reasons: what the market has not priced, how the line moved, and whether the gap is large enough to matter. If it cannot defend a number, it tells you to pass instead of forcing a play.",
+      "Yes. Reply go in the thread and ODDS/MATE places the trade by text. It does not send an order until you confirm.",
   },
   {
-    question: "What sports does it cover?",
+    question: "How do I get access?",
     answer:
-      "It covers the sports on the current board, including football, basketball, baseball, hockey, college games and soccer. Text the sport or the matchup you care about. Coverage follows the markets it can research and trade. If a game is not on the board, ODDS/MATE says so rather than guessing a price.",
+      "Start at https://www.oddsmate.ai/register-interest, then text ODDS/MATE in iMessage. It is free to start.",
   },
   {
-    question: "How much does it cost?",
+    question: "Does ODDS/MATE give financial or betting advice?",
     answer:
-      "ODDS/MATE is free to start. You can text it for research, picks and alerts without paying to open the thread. If a paid plan is offered later, the price is shown before you are charged. There is no charge hidden in the first message, and you can ask what is included before you rely on it.",
+      "No. Picks are analysis, not guarantees or financial, investment or betting advice. You can lose money if you trade.",
   },
   {
-    question: "Do I need an app?",
+    question: "Is there a public price list?",
     answer:
-      "No. ODDS/MATE works in iMessage on iPhone, iPad and Mac. You text it the way you text a person, and the research, the pick, the alerts and the trade confirmation all come back in that thread. There is no app to install and no separate dashboard you have to keep open.",
+      "It is free to start. There is no separate public price list on this page. Start details are at https://www.oddsmate.ai/register-interest.",
   },
   {
-    question: "Is it accurate?",
+    question: "Is ODDS/MATE the same as oddsmate.com.au?",
     answer:
-      "Picks are analysis, not guarantees. ODDS/MATE shows the fair price, the market price and the reasons so you can see the work. A winner can still be a bad price, and a loser can be a good one. Track closing line value over a real sample, and only risk what you can afford to lose.",
+      "No. oddsmate.com.au is a separate business. ODDS/MATE is at https://www.oddsmate.ai.",
+  },
+  {
+    question: "How is ODDS/MATE different from Telegram or Discord alert bots?",
+    answer:
+      "ODDS/MATE is an all-in-one agent in iMessage: research, markets, picks, alerts, and trades placed by text. It is not a single-purpose alert bot in another chat app.",
   },
 ] as const satisfies readonly FaqEntry[]
-
-export const faqTeaserQuestions = [
-  "What is ODDS/MATE?",
-  "Does ODDS/MATE place trades for me?",
-  "What alerts does it send?",
-  "How much does it cost?",
-] as const
-
-export function faqSlug(question: string) {
-  return question
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-}

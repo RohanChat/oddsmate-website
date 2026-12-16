@@ -1,4 +1,3 @@
-import { CANONICAL_COPY, CONTENT_DATE } from "@/lib/positioning"
 import {
   FAQ_PATH,
   ORGANIZATION_NAME,
@@ -127,96 +126,6 @@ export function faqPageJson(
     ...faqNode(items, path),
   })
 }
-
-export function articleNode(page: {
-  headline: string
-  description: string
-  path: string
-}) {
-  return {
-    "@type": "Article",
-    "@id": `${SITE_URL}${page.path}#article`,
-    headline: page.headline,
-    description: page.description,
-    datePublished: CONTENT_DATE,
-    dateModified: CONTENT_DATE,
-    author: { "@id": organizationId },
-    publisher: { "@id": organizationId },
-    mainEntityOfPage: `${SITE_URL}${page.path}`,
-    url: `${SITE_URL}${page.path}`,
-  }
-}
-
-export function howToNode(page: {
-  name: string
-  description: string
-  path: string
-  steps: readonly { name: string; text: string }[]
-}) {
-  return {
-    "@type": "HowTo",
-    "@id": `${SITE_URL}${page.path}#howto`,
-    name: page.name,
-    description: page.description,
-    step: page.steps.map((step, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      name: step.name,
-      text: step.text,
-      url: `${SITE_URL}${page.path}#step-${index + 1}`,
-    })),
-  }
-}
-
-export function breadcrumbNode(
-  path: string,
-  items: readonly { name: string; path: string }[]
-) {
-  return {
-    "@type": "BreadcrumbList",
-    "@id": `${SITE_URL}${path}#breadcrumb`,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${SITE_URL}${item.path}`,
-    })),
-  }
-}
-
-export function itemListNode(
-  path: string,
-  items: readonly { name: string; url: string }[]
-) {
-  return {
-    "@type": "ItemList",
-    "@id": `${SITE_URL}${path}#list`,
-    itemListOrder: "https://schema.org/ItemListOrderAscending",
-    numberOfItems: items.length,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      url: item.url,
-    })),
-  }
-}
-
-export function graphJson(nodes: readonly object[]) {
-  return jsonLd({
-    "@context": "https://schema.org",
-    "@graph": nodes,
-  })
-}
-
-export function softwareApplicationReference() {
-  return {
-    "@type": "SoftwareApplication",
-    "@id": applicationId,
-  }
-}
-
-export { CANONICAL_COPY }
 
 function jsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")

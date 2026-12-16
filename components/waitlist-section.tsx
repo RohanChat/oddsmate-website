@@ -1,8 +1,6 @@
 "use client"
 
-import { CTA_LABEL } from "@/lib/positioning"
-
-export function GetStartedSection({
+export function WaitlistSection({
   titleTag = "h2",
 }: {
   titleTag?: "h1" | "h2"
@@ -11,15 +9,15 @@ export function GetStartedSection({
 
   return (
     <section
-      id="get-started"
+      id="waitlistSection"
       className="py-[100px] px-6 text-center relative z-[1] max-md:py-8 max-md:pt-8 max-md:px-3"
     >
       <div className="max-w-[600px] mx-auto">
         <Title className="text-[clamp(1.8rem,4vw,3rem)] font-bold tracking-[-1.5px] mb-3 leading-[1.1] max-md:text-[1.5rem] max-md:mb-2 uppercase" style={{ color: '#9c84a3' }}>
-          {CTA_LABEL}
+          Early Access
         </Title>
         <p className="text-[1.05rem] leading-relaxed text-muted-foreground mb-8 max-md:mb-3 max-md:text-[0.8rem] max-md:leading-normal">
-          Text ODDS/MATE in iMessage. Research, picks, whale and price-move alerts, and trades when you say go. Free to start.
+          {"Join the waitlist for a chance to win $1K. Yes, really."}
         </p>
 
         <div

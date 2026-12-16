@@ -1,33 +1,40 @@
 "use client"
 
-import { CANONICAL_COPY, CTA_LABEL, HERO_H1, HERO_SUB } from "@/lib/positioning"
+import { TypingAnimation } from "./typing-animation"
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onCtaClick: () => void
+}
+
+export function HeroSection({ onCtaClick }: HeroSectionProps) {
   return (
     <section
       id="heroSection"
-      className="flex min-h-screen flex-col justify-center pb-16 pt-32 max-md:pb-10 max-md:pt-28"
+      className="min-h-screen flex flex-col pt-[10vh] pb-[6vh] max-md:pt-[12vh] max-md:pb-[4vh]"
     >
-      <h1 className="max-w-[920px] text-[clamp(2.4rem,5vw,4.4rem)] font-medium leading-[1.08] tracking-[-0.04em] text-foreground">
-        {HERO_H1}
-      </h1>
-      <p className="mt-6 max-w-[680px] text-left text-[1.25rem] font-normal leading-relaxed text-muted-foreground max-md:text-[1rem]">
-        {HERO_SUB}
-      </p>
-      <h2 className="mt-10 text-[0.95rem] font-semibold uppercase tracking-[0.14em] text-primary">
-        What is ODDS/MATE?
-      </h2>
-      <p className="mt-3 max-w-[720px] text-[1.05rem] font-normal leading-relaxed text-foreground/85 max-md:text-[0.95rem]">
-        {CANONICAL_COPY}
-      </p>
-      <div className="mt-10 flex justify-center">
+      {/* Top spacer - pushes content to vertical center between logo and button */}
+      <div className="flex-1 max-md:flex-[0.35]" />
+
+      {/* Typing animation + copy, vertically centered */}
+      <div>
+        <TypingAnimation />
+        <div className="mt-8 max-w-[600px] max-md:mt-5">
+          <p className="text-[1.3rem] leading-relaxed text-muted-foreground font-normal text-left max-md:text-[1rem]">
+            Your unfair advantage in prediction markets is here.
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom spacer - smaller on mobile to push button higher */}
+      <div className="flex-1 max-md:flex-[0.5]" />
+
+      {/* CTA button - centered, anchored to bottom */}
+      <div className="flex justify-center">
         <button
-          onClick={() =>
-            window.dispatchEvent(new CustomEvent("oddsmate:open-popup"))
-          }
-          className="cursor-pointer rounded-full border-2 border-primary/30 bg-secondary px-12 py-4 font-sans text-base font-semibold tracking-[0.02em] text-foreground shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:shadow-[0_8px_30px_rgba(156,132,163,0.4)] max-md:px-10 max-md:py-3.5 max-md:text-[0.9rem]"
+          onClick={onCtaClick}
+          className="font-sans text-base font-semibold text-foreground bg-secondary border-2 border-primary/30 px-12 py-4 rounded-full cursor-pointer tracking-[0.02em] shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:bg-primary hover:border-primary hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(156,132,163,0.4)] max-md:px-10 max-md:py-3.5 max-md:text-[0.9rem]"
         >
-          {CTA_LABEL}
+          Get Access
         </button>
       </div>
     </section>

@@ -1,7 +1,6 @@
 import { BackgroundEffects } from "@/components/background-effects"
+import { WaitlistSection } from "@/components/waitlist-section"
 import { RegisterInterestNav } from "@/components/register-interest-nav"
-import { SiteFooter } from "@/components/site-footer"
-import { GetStartedSection } from "@/components/get-started-section"
 import {
   REGISTER_INTEREST_DESCRIPTION,
   REGISTER_INTEREST_OG_IMAGE,
@@ -48,9 +47,11 @@ export default function RegisterInterestPage() {
       <RegisterInterestNav />
 
       <div className="relative z-[1] flex min-h-screen flex-col items-center justify-center w-full max-w-[1200px] mx-auto px-10 max-md:px-5 pt-16">
-        <GetStartedSection titleTag="h1" />
+        <WaitlistSection titleTag="h1" />
 
-        <SiteFooter />
+        <footer className="py-10 flex justify-center text-[0.8rem] text-muted-foreground">
+          <div>&copy; 2026 ODDSMATE Inc. All rights reserved.</div>
+        </footer>
       </div>
     </>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
@@ -15,6 +15,10 @@ export function RegisterInterestNav() {
     checkMobile()
     window.addEventListener("resize", checkMobile)
     return () => window.removeEventListener("resize", checkMobile)
+  }, [])
+
+  const openPopup = useCallback(() => {
+    window.dispatchEvent(new CustomEvent("oddsmate:open-popup"))
   }, [])
 
   const logoSrc = isMobile
@@ -52,8 +56,8 @@ export function RegisterInterestNav() {
         />
       </Link>
 
-      <a
-        href="#get-started"
+      <button
+        onClick={openPopup}
         className={cn(
           "font-sans tracking-[0.06em] uppercase cursor-pointer rounded-full border font-bold whitespace-nowrap",
           "bg-primary/20 border-primary/50 text-foreground hover:bg-primary/30 hover:border-primary/60 hover:shadow-[0_0_24px_rgba(156,132,163,0.35)] transition-all duration-300",
@@ -62,8 +66,8 @@ export function RegisterInterestNav() {
             : "text-[0.85rem] px-7 py-2.5"
         )}
       >
-        Get started
-      </a>
+        Get Access
+      </button>
     </nav>
   )
 }

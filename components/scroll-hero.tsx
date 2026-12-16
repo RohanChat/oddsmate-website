@@ -73,22 +73,27 @@ const CP_X = 0.46
 const NUM_PHASES = 9
 
 const WORDS_RAW: { t?: string; br?: boolean; tight?: boolean; big?: boolean; white?: boolean; transparent?: boolean }[] = [
-  { t: "Five" },
-  { t: "apps." },
-  { t: "One" },
-  { t: "decision." },
+  { t: "Prediction" },
+  { t: "markets" },
+  { t: "have" },
+  { t: "an" },
+  { t: "information" },
+  { t: "gap." },
   { br: true, tight: true },
-  { t: "Research," },
-  { t: "prices," },
-  { t: "alerts" },
-  { t: "and" },
-  { t: "the" },
-  { t: "trade" },
-  { t: "should" },
-  { t: "live" },
-  { t: "in" },
-  { t: "one" },
-  { t: "thread." },
+  { t: "Most" },
+  { t: "of" },
+  { t: "us" },
+  { t: "are" },
+  { t: "playing" },
+  { t: "catchup" },
+  { t: "to" },
+  { t: "constantly" },
+  { t: "changing" },
+  { t: "information," },
+  { t: "always" },
+  { t: "a" },
+  { t: "step" },
+  { t: "behind..." },
   { br: true },
   { t: "Until", big: true, white: true, transparent: true },
   { t: "now.", big: true, white: true, transparent: true },
@@ -109,7 +114,7 @@ const MSGS: MsgDef[] = [
   {
     phase: "pre",
     type: "user",
-    text: "What should I bet on tonight?",
+    text: "Best odds on Lakers making the playoffs? Advise.",
     preAt: 0.35,
   },
   { phase: "pre", type: "typing", preAt: 0.55, collapseInSticky: 0.18 },
@@ -117,7 +122,7 @@ const MSGS: MsgDef[] = [
     phase: "sticky",
     type: "ai",
     label: "ODDS/MATE",
-    text: "Late window. Fair price is ahead of the market:",
+    text: "Lakers playoffs at historic lows. Sharps are loading YES:",
     at: 0.18,
   },
   {
@@ -125,11 +130,11 @@ const MSGS: MsgDef[] = [
     type: "ai-data",
     label: "LIVE ANALYSIS",
     rows: [
-      { l: "Best price", v: "22\u00A2", c: "green" },
-      { l: "Fair price", v: "31\u00A2", c: "green" },
-      { l: "Book A / Book B", v: "-145 / -150", c: "white" },
+      { l: "Best Price", v: "22\u00A2 (Polymarket)", c: "green" },
+      { l: "Sharp Money", v: "68% buying YES", c: "green" },
+      { l: "Historical", v: "31% make playoffs from here", c: "white" },
     ],
-    text: "The 22\u00A2 is the number. Reply go and I place it.",
+    text: "4.5:1 on a 3:1 historical shot. I\u2019d buy.",
     at: 0.52,
   },
 ]
@@ -596,8 +601,8 @@ export function ScrollHero() {
               />
             </div>
             <div className="sh-intro-sub">
-              An AI sports trading agent in iMessage. Research, picks, alerts
-              and trades, by text.
+              A conversational AI built for prediction markets. Real-time
+              odds. Insider-level intelligence.
             </div>
           </div>
         </div>

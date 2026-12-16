@@ -1,12 +1,16 @@
+"use client"
+
 import { BackgroundEffects } from "@/components/background-effects"
-import { FeaturesSection } from "@/components/features-section"
 import { FloatingNav } from "@/components/floating-nav"
 import { HeroSection } from "@/components/hero-section"
-import { HomeCloser, HowItWorks } from "@/components/home-sections"
 import { ScrollHero } from "@/components/scroll-hero"
-import { SiteFooter } from "@/components/site-footer"
-import { GetStartedPopup } from "@/components/get-started-popup"
-import { GetStartedSection } from "@/components/get-started-section"
+import { FeaturesSection } from "@/components/features-section"
+import { WaitlistSection } from "@/components/waitlist-section"
+import { WaitlistPopup } from "@/components/waitlist-popup"
+
+function openPopup() {
+  window.dispatchEvent(new CustomEvent("oddsmate:open-popup"))
+}
 
 export default function Page() {
   return (
@@ -14,21 +18,26 @@ export default function Page() {
       <BackgroundEffects />
       <FloatingNav />
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1200px] px-10 max-md:px-5">
-        <HeroSection />
-        <HowItWorks />
+      {/* Top hero in constrained container */}
+      <div className="relative z-[1] w-full max-w-[1200px] mx-auto px-10 max-md:px-5">
+        <HeroSection onCtaClick={openPopup} />
       </div>
 
+      {/* Full-width scroll-locked hero section */}
       <ScrollHero />
 
-      <div className="relative z-[1] mx-auto w-full max-w-[1200px] px-10 max-md:px-5">
+      {/* Features + rest of content in constrained container */}
+      <div className="relative z-[1] w-full max-w-[1200px] mx-auto px-10 max-md:px-5">
         <FeaturesSection />
-        <HomeCloser />
-        <GetStartedSection />
-        <SiteFooter />
+        <WaitlistSection />
+
+        <footer className="py-10 flex justify-center text-[0.8rem] text-muted-foreground relative z-[1]">
+          <div>&copy; 2026 ODDSMATE Inc. All rights reserved.</div>
+        </footer>
       </div>
 
-      <GetStartedPopup />
+      {/* Custom popup overlay with liquid glass */}
+      <WaitlistPopup />
     </>
   )
 }

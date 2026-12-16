@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 
-export function GetStartedPopup() {
+export function WaitlistPopup() {
   const [isOpen, setIsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -46,7 +46,7 @@ export function GetStartedPopup() {
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="Get started"
+      aria-label="Join the waitlist"
     >
       {/* Liquid glass backdrop */}
       <div
@@ -93,7 +93,7 @@ export function GetStartedPopup() {
 
         <div className="text-center mb-1">
           <h2 className="text-[1.4rem] font-bold tracking-[1px] uppercase text-primary max-md:text-[1.3rem]">
-            Get started
+            Early Access
           </h2>
         </div>
 

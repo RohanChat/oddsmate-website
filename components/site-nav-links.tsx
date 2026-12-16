@@ -3,11 +3,9 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 export const siteNavLinks = [
-  { href: "/ai-sports-trading-agent", label: "Agent" },
-  { href: "/best-ai-sports-betting-tools", label: "Tools" },
-  { href: "/guides/how-to-decide-what-to-bet-on", label: "How to bet" },
-  { href: "/guides/whale-alerts-imessage", label: "Alerts" },
+  { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
+  { href: "/guides/whale-alerts-imessage", label: "iMessage guide" },
 ] as const
 
 export function SiteNavLinks({

@@ -2,8 +2,11 @@ import Link from "next/link"
 
 import { ContentShell } from "@/components/content-shell"
 import { pageMetadata } from "@/lib/page-metadata"
-import { CANONICAL_COPY } from "@/lib/positioning"
-import { ABOUT_DESCRIPTION, ABOUT_PATH, ABOUT_TITLE, REGISTER_INTEREST_PATH } from "@/lib/site"
+import {
+  ABOUT_DESCRIPTION,
+  ABOUT_PATH,
+  ABOUT_TITLE,
+} from "@/lib/site"
 import { webPageJson } from "@/lib/structured-data"
 
 export const metadata = pageMetadata({
@@ -24,36 +27,49 @@ export default function AboutPage() {
     >
       <h1>About ODDS/MATE</h1>
 
-      <p>{CANONICAL_COPY}</p>
+      <p>
+        ODDS/MATE is a conversational AI odds assistant that works in iMessage.
+        You can ask it about prices and markets, and it compares odds across
+        Polymarket, Kalshi, FanDuel, DraftKings and BetMGM. It can also send
+        whale, volume and line-move alerts by text.
+      </p>
 
       <h2>What it does</h2>
       <ul>
-        <li>Researches a game and finds the market from an iMessage thread.</li>
-        <li>Shows a fair price against the market price, with the reasons.</li>
-        <li>Sends whale, volume and price-move alerts by text.</li>
-        <li>Places the trade when you reply go. You confirm every order.</li>
+        <li>Answers questions about odds and markets in an iMessage conversation.</li>
+        <li>Places those prices next to one another across the venues listed below.</li>
+        <li>
+          Sends alerts by text when whale activity, volume or a line move meets
+          the watch you have set.
+        </li>
       </ul>
+
+      <h2>Venues</h2>
+      <p>
+        The public site lists five venues: Polymarket, Kalshi, FanDuel,
+        DraftKings and BetMGM. ODDS/MATE is not itself one of those venues.
+      </p>
 
       <h2>What it is not</h2>
       <p>
-        ODDS/MATE is not a sportsbook. Picks are analysis, not guarantees. If
-        you cannot say why a price is wrong, the right move is to pass.
+        ODDS/MATE is not a sportsbook, a betting exchange or a prediction-market
+        venue. It does not hold customer funds as a bookmaker or exchange, and
+        it does not provide financial, investment or betting advice. If you
+        place a trade or a bet, you do that with the venue itself, under that
+        venue&apos;s rules and eligibility requirements.
       </p>
 
-      <h2>Get started</h2>
+      <h2>Access</h2>
       <p>
-        It is free to start. Sign up at{" "}
-        <Link href={REGISTER_INTEREST_PATH}>/register-interest</Link>, then
-        text ODDS/MATE in iMessage on iPhone, iPad or Mac. There is no separate
-        app.
+        Early access is listed on the registration page at{" "}
+        <Link href="/register-interest">/register-interest</Link>. Details of
+        any current registration offer are published there.
       </p>
 
       <h2>A note on similar names</h2>
       <p>
-        ODDS/MATE at <Link href="/">oddsmate.ai</Link> is a product name. It is
-        not the phrase &quot;odds, mate&quot;, and it is not affiliated with
-        oddsmate.com.au, the OddsMate Firefox add-on, or the Oddsmate Tips
-        Android app.
+        ODDS/MATE at <Link href="/">oddsmate.ai</Link> is not affiliated with
+        oddsmate.com.au, which is a separate business.
       </p>
     </ContentShell>
   )
